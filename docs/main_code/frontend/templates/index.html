@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Supply Chain Delay Forecasting
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="left-panel">
+
+        <h1>
+            Supply Chain Delay Forecasting
+        </h1>
+
+        
+    </div>
+
+    <div class="right-panel">
+
+        <form action="/predict"
+              method="POST">
+
+            <div class="grid">
+
+                <div>
+
+                    <label>Traffic Status</label>
+
+                    <select name="traffic">
+
+                        <option>Clear</option>
+                        <option>Heavy</option>
+                        <option>Detour</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Humidity</label>
+
+                    <input type="number"
+                           step="any"
+                           name="humidity"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label>Temperature</label>
+
+                    <input type="number"
+                           step="any"
+                           name="temperature"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label>Waiting Time</label>
+
+                    <input type="number"
+                           step="any"
+                           name="waiting"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label>Inventory Level</label>
+
+                    <input type="number"
+                           step="any"
+                           name="inventory"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label>User Transaction Amount</label>
+
+                    <input type="number"
+                           step="any"
+                           name="transactions"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label>Demand Forecast</label>
+
+                    <input type="number"
+                           step="any"
+                           name="demand"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label>User Purchase Frequency</label>
+
+                    <input type="number"
+                           step="any"
+                           name="purchase"
+                           required>
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+
+                Predict Delay
+
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result-card">
+
+            <h2>
+                {{ prediction }}
+            </h2>
+
+            <div class="stats">
+
+                <div class="stat-box">
+
+                    <h3>
+                        {{ probability }}%
+                    </h3>
+
+                    <p>
+                        Delay Probability
+                    </p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>
+                        {{ risk }}
+                    </h3>
+
+                    <p>
+                        Risk Level
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
