@@ -40,10 +40,8 @@ Supply chain delays affect delivery performance, operational efficiency, and cus
 
 * Docs
 
-  * PPT
   * Dataset
-  * Results
-  * Problem Statement
+    
 * Main Code
 
   * Frontend
